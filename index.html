@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minesweeper: Boss Rush+</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow">
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+  </div>
+  <div class="app">
+    <header class="glass">
+      <div class="title">Minesweeper: Boss Rush+ <span class="badge">v2</span></div>
+      <div class="controls">
+        <button id="open-menu">Menu</button>
+        <button class="ghost" id="pulse">Pulse Scan (1)</button>
+        <button class="ghost" id="mega-flag">Mega Flag (1)</button>
+        <button class="secondary" id="restart">Restart</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel glass">
+        <h3>Levels</h3>
+        <div class="level-grid" id="level-grid"></div>
+        <h3 style="margin-top:16px;">Stats</h3>
+        <div class="stats">
+          <div class="stat"><div class="label">Mines</div><div class="value" id="mine-count">0</div></div>
+          <div class="stat"><div class="label">Flags</div><div class="value" id="flag-count">0</div></div>
+          <div class="stat"><div class="label">Time</div><div class="value" id="timer">0s</div></div>
+          <div class="stat"><div class="label">Combo</div><div class="value" id="combo">x1.0</div></div>
+          <div class="stat"><div class="label">Boss HP</div><div class="value" id="boss-hp">100%</div></div>
+          <div class="stat"><div class="label">Shield</div><div class="value" id="shield-hp">0%</div></div>
+        </div>
+        <h3 style="margin-top:14px;">Power Moves</h3>
+        <div class="powers">
+          <button class="ghost" id="pulse-side">Pulse Scan (1) — pings a safe tile</button>
+          <button class="ghost" id="mega-flag-side">Mega Flag (1) — auto-flags a mine</button>
+        </div>
+      </section>
+
+      <section class="board-wrapper glass">
+        <div class="status-bar">
+          <div><span class="status-dot" id="status-dot"></span><span id="status-text">Ready</span></div>
+          <div class="boss-status">Boss shield falls as you clear safe tiles. Hit 0% to win.</div>
+        </div>
+        <div class="boss-bar">
+          <div class="boss-shield" id="boss-shield"></div>
+          <div class="boss-bar-inner" id="boss-bar"></div>
+        </div>
+        <div class="board" id="board"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="menu-overlay" id="menu" style="display:none;">
+    <div class="menu-card glass">
+      <div class="menu-title">Welcome to Minesweeper: Boss Rush+</div>
+      <div class="menu-sub">Pick your level (1-9). Higher level = larger board, more mines, tougher boss shields.</div>
+      <div class="level-grid" id="menu-levels"></div>
+      <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button id="start-game">Start</button>
+        <button class="ghost" id="close-menu">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
